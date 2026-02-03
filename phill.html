@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    #time {
+      font-size: min(12vw, 120px);
+      line-height: 1.2;
+    }
+    #label {
+      font-size: min(4vw, 32px);
+      opacity: 0.7;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <div id="time">--:--:--</div>
+    <div id="label">until 17.02.2026 13:30 (Estonia time)</div>
+  </div>
+
+  <script>
+    /*
+      Estonia (Europe/Tallinn)
+      Feb 17, 2026 = EET (UTC+2)
+      13:30 EET => 11:30 UTC
+    */
+    const targetUTC = Date.UTC(2026, 1, 17, 11, 30, 0);
+
+    function update() {
+      const now = Date.now();
+      let diff = Math.floor((targetUTC - now) / 1000);
+
+      if (diff <= 0) {
+        document.getElementById("time").textContent = "00:00:00";
+        document.getElementById("label").textContent = "Time reached 🎉";
+        return;
+      }
+
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+
+      document.getElementById("time").textContent =
+        `${days}d ${String(hours).padStart(2, "0")}:` +
+        `${String(minutes).padStart(2, "0")}:` +
+        `${String(seconds).padStart(2, "0")}`;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+
+</body>
+</html>
